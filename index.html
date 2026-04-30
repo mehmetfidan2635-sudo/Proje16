@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Atölye Sistemi</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #f0f0f0;
+}
+
+#auth {
+    text-align: center;
+    margin-top: 100px;
+}
+
+input {
+    padding: 10px;
+    margin: 5px;
+    width: 220px;
+}
+
+button {
+    padding: 10px;
+    cursor: pointer;
+}
+
+#app {
+    display: none;
+}
+
+.topbar {
+    padding: 10px;
+    background: #222;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+/* SOL */
+.left {
+    width: 50%;
+    background: white;
+    padding: 10px;
+    overflow-y: auto;
+}
+
+/* SAĞ */
+.right {
+    width: 50%;
+    background: #fafafa;
+    padding: 10px;
+    overflow-y: auto;
+}
+
+/* VIDEO */
+.video {
+    margin-bottom: 15px;
+}
+
+iframe {
+    width: 100%;
+    height: 200px;
+    border-radius: 10px;
+}
+
+/* CARD */
+.card {
+    background: white;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* DETAIL */
+#detailScreen {
+    display: none;
+    padding: 20px;
+}
+
+.box {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+</style>
+
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="auth">
+<h2>Atölye Sistemi</h2>
+
+<input id="username" placeholder="Kullanıcı adı">
+<br>
+<input id="password" type="password" placeholder="Şifre">
+<br>
+
+<button onclick="login()">Giriş</button>
+<button onclick="register()">Kayıt</button>
+
+<p id="msg"></p>
+</div>
+
+<!-- APP -->
+<div id="app">
+
+<div class="topbar">
+<span id="userText"></span>
+<button onclick="logout()">Çıkış</button>
+</div>
+
+<div id="mainScreen" class="container">
+
+<!-- SOL 25 VİDEO -->
+<div class="left">
+<h3>📚 Eğitici Videolar</h3>
+
+<!-- 25 video -->
+<script>
+const videos = [
+["8j0UDiN7my4","Elektrik 1"],
+["1v4h0f7y6YQ","Makine 1"],
+["XHTrLYShBRQ","Otomasyon 1"],
+["0mQh9Kp2T7Y","Metal 1"],
+["5tXk1bQ9L2Z","Plastik 1"],
+["W4RHyjQLfCM","Elektrik 2"],
+["3XlK6Xc9Q0k","Makine 2"],
+["2ePf9k8ZL6A","PLC"],
+["6G8gZQ9xv4M","Metal 2"],
+["9mJ8sQv4h2E","Plastik 2"],
+["7cX9Y1H3V9A","Elektrik 3"],
+["9R3G1mQp0kE","Makine 3"],
+["3d8v5XkL2pQ","Otomasyon 3"],
+["0mQh9Kp2T7Y","Metal 3"],
+["5tXk1bQ9L2Z","Plastik 3"],
+["8j0UDiN7my4","Elektrik 4"],
+["1v4h0f7y6YQ","Makine 4"],
+["XHTrLYShBRQ","Otomasyon 4"],
+["6G8gZQ9xv4M","Metal 4"],
+["9mJ8sQv4h2E","Plastik 4"],
+["7cX9Y1H3V9A","Elektrik 5"],
+["9R3G1mQp0kE","Makine 5"],
+["3d8v5XkL2pQ","Otomasyon 5"],
+["0mQh9Kp2T7Y","Metal 5"],
+["5tXk1bQ9L2Z","Plastik 5"]
+];
+
+document.write(
+videos.map(v=>`
+<div class="video">
+<iframe src="https://www.youtube.com/embed/${v[0]}"></iframe>
+<p>${v[1]}</p>
+</div>
+`).join("")
+);
+</script>
+
+</div>
+
+<!-- SAĞ 25 MALZEME -->
+<div class="right">
+<h3>🧰 Malzeme Tedariki</h3>
+
+<input id="matSearch" placeholder="Ara..." oninput="searchMaterials()">
+
+<div id="materials">
+
+<script>
+const materials = [
+["Bakır Kablo","1581092334651-ddf26d9a09d0"],
+["Devre Kartı","1581091870622-1f0f8d8a8b8c"],
+["CNC Parça","1581092795360-fd1ca04f0952"],
+["Metal Aparat","1581092160562-40aa08e78837"],
+["Plastik Kalıp","1581092580497-e0d23cbdf1dc"],
+
+["Endüstri Kablo","1581093458791-9a6b5f7a3a4a"],
+["Sensör","1581090700227-1e8d5c2f0f1d"],
+["Motor Parça","1581092334651-ddf26d9a09d0"],
+["Makine Dişli","1581092795360-fd1ca04f0952"],
+["Elektrik Panel","1581091870622-1f0f8d8a8b8c"],
+
+["Kablo Seti","1581092160562-40aa08e78837"],
+["PLC Modül","1581093458791-9a6b5f7a3a4a"],
+["Metal Kesici","1581092795360-fd1ca04f0952"],
+["Plastik Parça","1581092580497-e0d23cbdf1dc"],
+["Otomasyon Kart","1581091870622-1f0f8d8a8b8c"],
+
+["Elektrik Teli","1581092334651-ddf26d9a09d0"],
+["Makine Gövde","1581092795360-fd1ca04f0952"],
+["Metal Çubuk","1581092160562-40aa08e78837"],
+["Plastik Kasa","1581092580497-e0d23cbdf1dc"],
+["Kablo Kanalı","1581093458791-9a6b5f7a3a4a"],
+
+["Endüstri Parça","1581090700227-1e8d5c2f0f1d"],
+["Motor","1581092795360-fd1ca04f0952"],
+["Sensör 2","1581091870622-1f0f8d8a8b8c"],
+["Kalıp","1581092580497-e0d23cbdf1dc"],
+["Elektrik Modül","1581092334651-ddf26d9a0d0"]
+];
+
+document.write(
+materials.map(m=>`
+<div class="card item" onclick="openDetail('${m[0]}')">
+<img src="https://images.unsplash.com/photo-${m[1]}?w=800">
+<p>${m[0]}</p>
+</div>
+`).join("")
+);
+</script>
+
+</div>
+
+</div>
+</div>
+
+<!-- DETAIL -->
+<div id="detailScreen">
+<div class="box">
+
+<h1>📦 Malzemeye Ulaşım</h1>
+
+<h2 id="title"></h2>
+
+<p>🕒 7. ders saati</p>
+
+<p id="text"></p>
+
+<br>
+<button onclick="back()">⬅ Geri</button>
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// AUTH (basit)
+function register(){
+    let u=username.value;
+    let p=password.value;
+
+    let users=JSON.parse(localStorage.getItem("users"))||[];
+    users.push({username:u,password:p});
+    localStorage.setItem("users",JSON.stringify(users));
+
+    msg("Kayıt OK");
+}
+
+function login(){
+    let u=username.value;
+    let p=password.value;
+
+    let users=JSON.parse(localStorage.getItem("users"))||[];
+
+    if(!users.find(x=>x.username===u && x.password===p)){
+        msg("Hatalı");
+        return;
+    }
+
+    auth.style.display="none";
+    app.style.display="block";
+    userText.innerText="👤 "+u;
+}
+
+function logout(){ location.reload(); }
+
+function msg(t){ document.getElementById("msg").innerText=t; }
+
+// DETAIL
+function openDetail(name){
+
+    mainScreen.style.display="none";
+    detailScreen.style.display="block";
+
+    title.innerText=name;
+
+    const map={
+        "Bakır Kablo":"Elektrik atölyesine gelin ⚡",
+        "Devre Kartı":"Otomasyon atölyesine gelin 🤖",
+        "CNC Parça":"Makine atölyesine gelin ⚙️",
+        "Metal Aparat":"Metal atölyesine gelin 🔩",
+        "Plastik Kalıp":"Plastik atölyesine gelin 🧴"
+    };
+
+    text.innerText=map[name] || "Atölyeye gelin";
+}
+
+function back(){
+    detailScreen.style.display="none";
+    mainScreen.style.display="flex";
+}
+
+function searchMaterials(){
+    let val=matSearch.value.toLowerCase();
+    document.querySelectorAll(".item").forEach(i=>{
+        i.style.display=i.innerText.toLowerCase().includes(val)?"block":"none";
+    });
+}
+
+</script>
+
+</body>
+</html>
